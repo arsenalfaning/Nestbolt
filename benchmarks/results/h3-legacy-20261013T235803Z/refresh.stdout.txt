@@ -1,5 +1,0 @@
-{
-  "files": [
-    "C:\\DEV\\Nestbolt\\benchmarks\\results\\h3-legacy-20261013T235803Z\\corrected\\features-legacy-sheet-1.lbrn2"
-  ]
-}
