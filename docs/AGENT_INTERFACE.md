@@ -30,6 +30,15 @@ The optional request field `"quick_start": true` tries a conservative rectangle
 arrangement before improving it. It is off by default, may use more material,
 and retains original-geometry validation and all placement constraints. Stocks
 or angles outside that shortcut fall back to the ordinary constructor.
+
+Set `"placement_anchor": "bottom-left"` or `"bottom-right"` to move each plain
+rectangular sheet's packing toward that corner after the search. The default
+is `"none"`. Margins, edge spacing and gaps are kept. Sheets with defects or
+outlines stay in place. The move cannot increase reported material or sheet
+count, or worsen a sheet's lead report. The reply and `report.json` list each
+sheet's translation in millimetres or the reason it stayed in place. Releases
+through v0.2.0 refuse the field.
+
 The library, request and `report.json` formats are JSON Schemas in
 [schemas/](../schemas/README.md). `report.json` lists exported files relative to
 its own directory; the `nest` reply lists them relative to the workspace.
@@ -87,13 +96,13 @@ env = { NESTBOLT_WORKSPACE = 'C:\path\to\your\cutting\files' }
 tool_timeout_sec = 330
 ```
 
-`nest` can run for up to 300 seconds; `tool_timeout_sec` lets Codex wait a little longer than that.
+`nest` can run for up to 300 seconds, or up to 600 when its `time_limit_s` is set; `tool_timeout_sec` lets Codex
+wait a little longer than the default (raise it for a longer `time_limit_s`).
 
 **Or install the Claude Code plugin.** It registers the server and a `nestbolt` skill that tells
 the agent when and how to nest. It starts `nestbolt-mcp` from your PATH and doesn't install it:
-extract `nestbolt-mcp` from the [v0.1.0 release](https://github.com/skulitom/Nestbolt/releases/tag/v0.1.0)
-archive for your platform into a folder on your PATH first (v0.1.0 predates the `quick_start`
-request field). Then, inside Claude Code, add the marketplace by its file's URL, so Claude Code
+extract `nestbolt-mcp` from the [v0.2.0 release](https://github.com/skulitom/Nestbolt/releases/tag/v0.2.0)
+archive for your platform into a folder on your PATH first. Then, inside Claude Code, add the marketplace by its file's URL, so Claude Code
 fetches only the `plugin/` folder rather than cloning the repository and its benchmark data:
 
 ```text
@@ -112,7 +121,7 @@ for other agents with `npx skills add skulitom/nestbolt-plugin`.
 ## Evidence and remaining acceptance
 
 `crates/mcp/tests/connection.rs` starts the real executable as an MCP child
-process, lists the five tools, imports `examples/parts.svg`, nests twice with
+process, lists the seven tools, imports `examples/parts.svg`, nests twice with
 the same seed (identical layouts when repeatable), validates, exports and
 estimates, and checks that a path outside the workspace is refused.
 
